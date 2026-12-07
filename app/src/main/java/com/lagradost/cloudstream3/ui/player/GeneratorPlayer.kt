@@ -1920,14 +1920,23 @@ class GeneratorPlayer : FullScreenPlayer() {
         return ""
     }
 
-    /** Flixstream: paints the part after " - " in the accent green. */
-    private fun flixStyledTitle(raw: String): CharSequence {
+    /**
+     * Flixstream: paints the part after " - " in the accent green. When the
+     * title has no separator and an episode badge is visible, the whole title
+     * gets the accent colour instead.
+     */
+    private fun flixStyledTitle(raw: String, accentWhole: Boolean = false): CharSequence {
+        if (raw.isBlank()) return raw
         val idx = raw.indexOf(" - ")
-        if (idx <= 0 || idx + 3 >= raw.length) return raw
+        val start = when {
+            idx > 0 && idx + 3 < raw.length -> idx + 3
+            accentWhole -> 0
+            else -> return raw
+        }
         val s = android.text.SpannableString(raw)
         s.setSpan(
             android.text.style.ForegroundColorSpan(0xFF2ECC40.toInt()),
-            idx + 3, raw.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            start, raw.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
         )
         return s
     }
@@ -1953,10 +1962,13 @@ class GeneratorPlayer : FullScreenPlayer() {
                 episode = null
             }
         }
+        // 0 is used by some extractors when the info is unknown; hide it.
+        val safeSeason = season?.takeIf { it > 0 }
+        val safeEpisode = episode?.takeIf { it > 0 }
         return when {
-            episode == null -> ""
-            season == null -> "EP $episode"
-            else -> "S$season \u2022 E$episode"
+            safeEpisode == null -> ""
+            safeSeason == null -> "EP $safeEpisode"
+            else -> "S$safeSeason \u2022 E$safeEpisode"
         }
     }
 
@@ -1979,8 +1991,9 @@ class GeneratorPlayer : FullScreenPlayer() {
         playerBinding?.playerEpisodeFillerHolder?.isVisible = isFiller ?: false
         playerBinding?.playerVideoTitle?.text = playerVideoTitle
         // Flixstream: mirror the title in the player bar + episode badge
-        playerBinding?.flixTitle?.text = flixStyledTitle(playerVideoTitle)
         val flixChip = flixEpisodeLabel()
+        playerBinding?.flixTitle?.text =
+            flixStyledTitle(playerVideoTitle, accentWhole = flixChip.isNotBlank())
         playerBinding?.flixEpisodeChip?.text = flixChip
         playerBinding?.flixEpisodeChip?.isVisible = flixChip.isNotBlank()
         playerBinding?.offlinePin?.isVisible = viewModel.generator is DownloadFileGenerator
@@ -1997,9 +2010,11 @@ class GeneratorPlayer : FullScreenPlayer() {
             resolution?.takeIf { showResolution && it.isNotBlank() },
         ).joinToString(" - ")
 
+        // Flixstream: the file name/resolution line at the top centre made the
+        // player look cluttered; the real title now lives in the bottom bar.
         playerBinding?.playerVideoTitleRez?.apply {
             text = result
-            isVisible = result.isNotBlank()
+            isGone = true
         }
     }
 

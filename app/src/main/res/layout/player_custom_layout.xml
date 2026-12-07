@@ -278,7 +278,8 @@
                 <TextView
                     android:id="@+id/player_go_back_text"
                     style="@style/ResultMarqueeButtonText"
-                    android:text="@string/go_back" />
+                    android:text="@string/go_back"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <LinearLayout
@@ -595,7 +596,7 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/flix_player_bar_bg"
                 android:orientation="vertical"
-                android:paddingBottom="6dp"
+                android:paddingBottom="10dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
 
@@ -611,15 +612,17 @@
                         android:id="@id/exo_progress"
                         android:layout_width="0dp"
                         android:layout_height="26dp"
-                        app:bar_height="3dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        app:bar_height="2.5dp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:played_color="#E50914"
                         app:scrubber_color="#E50914"
-                        app:scrubber_dragged_size="22dp"
-                        app:scrubber_enabled_size="18dp"
+                        app:scrubber_dragged_size="18dp"
+                        app:scrubber_enabled_size="14dp"
                         app:unplayed_color="#66FFFFFF" />
 
                     <FrameLayout
@@ -653,11 +656,11 @@
                 <!-- control row -->
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="56dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="6dp"
-                    android:paddingEnd="8dp">
+                    android:paddingStart="14dp"
+                    android:paddingEnd="10dp">
 
                     <!-- transport: play / rewind 10 / forward 10 -->
                     <androidx.constraintlayout.widget.ConstraintLayout
@@ -687,8 +690,8 @@
 
                             <ImageButton
                                 android:id="@+id/player_rew"
-                                android:layout_width="30dp"
-                                android:layout_height="30dp"
+                                android:layout_width="34dp"
+                                android:layout_height="34dp"
                                 android:layout_gravity="center"
                                 android:background="@drawable/video_tap_button_skip"
                                 android:padding="2dp"
@@ -702,7 +705,7 @@
 
                         <FrameLayout
                             android:id="@+id/player_pause_play_holder_holder"
-                            android:layout_width="46dp"
+                            android:layout_width="50dp"
                             android:layout_height="match_parent"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
@@ -710,11 +713,11 @@
 
                             <ImageView
                                 android:id="@+id/player_pause_play"
-                                android:layout_width="34dp"
-                                android:layout_height="34dp"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
                                 android:layout_gravity="center"
                                 android:background="?android:attr/selectableItemBackgroundBorderless"
-                                android:padding="6dp"
+                                android:padding="7dp"
                                 android:src="@drawable/netflix_pause"
                                 app:tint="@color/white"
                                 tools:ignore="ContentDescription" />
@@ -741,8 +744,8 @@
 
                             <ImageButton
                                 android:id="@+id/player_ffwd"
-                                android:layout_width="30dp"
-                                android:layout_height="30dp"
+                                android:layout_width="34dp"
+                                android:layout_height="34dp"
                                 android:layout_gravity="center"
                                 android:background="@drawable/video_tap_button_skip"
                                 android:padding="2dp"
@@ -756,9 +759,9 @@
 
                     <ImageView
                         android:id="@+id/flix_volume_icon"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:layout_marginStart="6dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="8dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_baseline_volume_up_24"
                         app:tint="#FFFFFF" />
@@ -818,16 +821,16 @@
                         android:id="@+id/flix_episode_chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
+                        android:layout_marginStart="12dp"
                         android:background="@drawable/flix_chip_bg"
                         android:fontFamily="@font/google_sans"
                         android:includeFontPadding="false"
-                        android:paddingStart="10dp"
-                        android:paddingTop="4dp"
-                        android:paddingEnd="10dp"
-                        android:paddingBottom="4dp"
+                        android:paddingStart="9dp"
+                        android:paddingTop="3dp"
+                        android:paddingEnd="9dp"
+                        android:paddingBottom="3dp"
                         android:textColor="#0B0B12"
-                        android:textSize="12sp"
+                        android:textSize="11sp"
                         android:textStyle="bold"
                         android:visibility="gone"
                         tools:text="S1 • E1"
@@ -838,7 +841,7 @@
                         android:id="@+id/flix_title"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
+                        android:layout_marginStart="12dp"
                         android:layout_weight="1"
                         android:ellipsize="end"
                         android:fontFamily="@font/google_sans"
@@ -846,7 +849,7 @@
                         android:shadowColor="#80000000"
                         android:shadowRadius="6"
                         android:textColor="#FFFFFF"
-                        android:textSize="15sp"
+                        android:textSize="16sp"
                         android:textStyle="bold"
                         tools:text="Akka - The Sisterhood" />
 
