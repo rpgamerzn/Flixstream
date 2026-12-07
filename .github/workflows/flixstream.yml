@@ -23,28 +23,46 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      # stableDebug is debug-signed and installable without any secrets.
-      - name: Build APK
-        run: ./gradlew assembleStableDebug --stacktrace
+      # Repo secrets: SIGNING_KEY (base64 keystore), SIGNING_STORE_PASSWORD,
+      # SIGNING_KEY_ALIAS, SIGNING_KEY_PASSWORD. Without them the release APK
+      # is unsigned, so keep them set.
+      - name: Restore signing keystore
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          if [ -n "$SIGNING_KEY" ]; then
+            mkdir -p "$HOME/work/_temp/keystore"
+            printf '%s' "$SIGNING_KEY" | base64 -d > "$HOME/work/_temp/keystore/flixstream.jks"
+          fi
 
-      - name: Rename APK
+      - name: Build APKs
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: ./gradlew assembleStableRelease assembleStableDebug --stacktrace
+
+      - name: Prepare APKs
         run: |
           VERSION=$(grep -m1 '^versionName' gradle/libs.versions.toml | cut -d'"' -f2)
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          cp app/build/outputs/apk/stable/release/*.apk "Flixstream_v${VERSION}.apk"
           cp app/build/outputs/apk/stable/debug/*.apk "Flixstream_v${VERSION}_debug.apk"
 
-      - name: Upload APK artifact
+      - name: Upload APKs artifact
         uses: actions/upload-artifact@v4
         with:
-          name: flixstream-debug-apk
-          path: Flixstream_v*_debug.apk
+          name: flixstream-apk
+          path: Flixstream_v*.apk
 
       # Public download link: github.com/<owner>/<repo>/releases/latest
+      # Only the signed release APK is published so the in-app updater
+      # always sees a single, properly signed asset.
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Flixstream v${{ env.VERSION }} (debug)
-          files: Flixstream_v*_debug.apk
+          name: Flixstream v${{ env.VERSION }}
+          files: Flixstream_v${{ env.VERSION }}.apk
           make_latest: true
           generate_release_notes: true

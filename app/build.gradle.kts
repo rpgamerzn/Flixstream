@@ -97,6 +97,17 @@ android {
                 keyAlias = System.getenv("SIGNING_KEY_ALIAS")
                 keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
             }
+            // Flixstream: release builds use the same stable keystore so that
+            // sideloaded APKs can update each other (and the in-app updater).
+            create("release") {
+                val tmpFilePath = System.getProperty("user.home") + "/work/_temp/keystore/"
+                val releaseStoreFile: File? = File(tmpFilePath).listFiles()?.first()
+
+                storeFile = releaseStoreFile?.let { file(it) }
+                storePassword = System.getenv("SIGNING_STORE_PASSWORD")
+                keyAlias = System.getenv("SIGNING_KEY_ALIAS")
+                keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+            }
         }
     }
 
@@ -147,6 +158,7 @@ android {
             isDebuggable = false
             isMinifyEnabled = false
             isShrinkResources = false
+            signingConfig = signingConfigs.findByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
