@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Flixstream player strings -->
+    <string name="flix_quality">Quality</string>
+    <string name="flix_audio">Audio</string>
+    <string name="flix_subtitles">Subtitles</string>
+    <string name="flix_speed">Speed</string>
+    <string name="flix_close">Close</string>
+    <string name="flix_apply">Apply</string>
+    <string name="flix_website">Official website</string>
+    <string name="flix_telegram">Join our Telegram</string>
+</resources>

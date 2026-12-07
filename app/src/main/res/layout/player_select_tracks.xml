@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Flixstream right-hand track panel (quality / audio / subtitles). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <LinearLayout
+        android:layout_width="344dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/flix_panel_bg"
+        android:orientation="vertical">
+
+        <!-- header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="4dp">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@string/flix_quality"
+                android:padding="9dp"
+                android:src="@drawable/ic_flix_quality_24"
+                app:tint="#FFFFFF" />
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@string/flix_subtitles"
+                android:padding="9dp"
+                android:src="@drawable/ic_flix_cc_24"
+                app:tint="#FFFFFF" />
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@string/flix_speed"
+                android:padding="9dp"
+                android:src="@drawable/ic_baseline_speed_24"
+                app:tint="#FFFFFF" />
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@string/flix_audio"
+                android:padding="9dp"
+                android:src="@drawable/ic_flix_audio_24"
+                app:tint="#FFFFFF" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <ImageButton
+                android:id="@+id/cancel_btt"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/flix_close"
+                android:padding="10dp"
+                android:src="@drawable/ic_flix_close_24"
+                app:tint="#FFFFFF" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#22FFFFFF" />
+
+        <!-- quality (video tracks) -->
+        <LinearLayout
+            android:id="@+id/video_tracks_holder"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/google_sans"
+                android:paddingStart="16dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="6dp"
+                android:text="@string/flix_quality"
+                android:textColor="#99FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <ListView
+                android:id="@+id/video_tracks_list"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:divider="@null"
+                android:dividerHeight="0dp"
+                android:requiresFadingEdge="vertical"
+                android:scrollbars="none"
+                tools:listitem="@layout/flix_track_choice" />
+        </LinearLayout>
+
+        <!-- audio -->
+        <LinearLayout
+            android:id="@+id/audio_tracks_holder"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/google_sans"
+                android:paddingStart="16dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="6dp"
+                android:text="@string/flix_audio"
+                android:textColor="#99FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <ListView
+                android:id="@+id/auto_tracks_list"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:divider="@null"
+                android:dividerHeight="0dp"
+                android:requiresFadingEdge="vertical"
+                android:scrollbars="none"
+                tools:listitem="@layout/flix_track_choice" />
+        </LinearLayout>
+
+        <!-- kept for binding compatibility -->
+        <LinearLayout
+            android:id="@+id/subtitles_click_settings"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:orientation="horizontal"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/apply_btt"
+            style="@style/FlixPanelTextButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="@string/flix_apply" />
+    </LinearLayout>
+</FrameLayout>
