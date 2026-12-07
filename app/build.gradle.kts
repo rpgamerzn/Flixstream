@@ -365,7 +365,7 @@ dokka {
 
             sourceLink {
                 localDirectory = file("..")
-                remoteUrl("https://github.com/rpgamerzn/Flixplay-site/tree/master")
+                remoteUrl("https://github.com/rpgamerzn/Flixstream/tree/main")
                 remoteLineSuffix = "#L"
             }
         }

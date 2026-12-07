@@ -43,7 +43,7 @@ object GithubReleases : GithubRepository {
     )
 
     const val APK_USERNAME = "rpgamerzn"
-    const val APK_REPOSITORY = "Flixplay-site"
+    const val APK_REPOSITORY = "Flixstream"
     const val APK_PRERELEASE = "pre-release"
     const val APK_CONTENT_TYPE = "application/vnd.android.package-archive"
 

@@ -39,7 +39,7 @@ import java.io.InputStreamReader
 
 object InAppUpdater {
     private const val GITHUB_USER_NAME = "rpgamerzn"
-    private const val GITHUB_REPO = "Flixplay-site"
+    private const val GITHUB_REPO = "Flixstream"
 
     private const val PRERELEASE_PACKAGE_NAME = "com.flixstream.app.prerelease"
     private const val LOG_TAG = "InAppUpdater"
