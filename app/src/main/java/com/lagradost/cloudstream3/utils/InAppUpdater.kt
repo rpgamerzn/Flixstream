@@ -97,6 +97,15 @@ object InAppUpdater {
         }
     }
 
+    /**
+     * Score an APK asset name by its version, used to pick the newest APK when
+     * a release still contains older assets from previous uploads.
+     */
+    private fun apkVersionScore(name: String): Int =
+        Regex("""(.*?((\d+)\.(\d+)\.(\d+))[^/]*?\.apk)""").find(name)?.groupValues?.let {
+            it[3].toInt() * 100_000_000 + it[4].toInt() * 10_000 + it[5].toInt()
+        } ?: 0
+
     private suspend fun Activity.getReleaseUpdate(): Update {
         val url = "https://api.github.com/repos/$GITHUB_USER_NAME/$GITHUB_REPO/releases"
         val headers = mapOf("Accept" to "application/vnd.github.v3+json")
@@ -109,15 +118,17 @@ object InAppUpdater {
         val foundList = response.filter { rel ->
             !rel.prerelease
         }.sortedWith(compareBy { release ->
-            release.assets.firstOrNull { it.contentType == "application/vnd.android.package-archive" }?.name?.let { it1 ->
-                versionRegex.find(it1)?.groupValues?.let {
-                    it[3].toInt() * 100_000_000 + it[4].toInt() * 10_000 + it[5].toInt()
-                }
-            }
+            // Pick the highest-version APK in the release; a release may keep
+            // stale assets from earlier uploads.
+            release.assets
+                .filter { it.contentType == "application/vnd.android.package-archive" }
+                .maxOfOrNull { apkVersionScore(it.name) } ?: 0
         }).toList()
 
         val found = foundList.lastOrNull()
-        val foundAsset = found?.assets?.getOrNull(0)
+        val foundAsset = found?.assets
+            ?.filter { it.contentType == "application/vnd.android.package-archive" }
+            ?.maxByOrNull { apkVersionScore(it.name) }
         val foundVersion = foundAsset?.name?.let { versionRegex.find(it) }
 
         if (foundVersion == null) {
